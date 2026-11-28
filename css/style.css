@@ -557,3 +557,72 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   .cat-tile { font-size: 16px; padding: 14px; height: 96px; }
   .cat-tile .ci { font-size: 40px; right: 8px; top: 8px; opacity: .55; }
 }
+
+/* =========================================================
+   PHONE LAYOUT (≤ 560px)
+   ========================================================= */
+.tabs { scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+
+@media (max-width: 560px) {
+  .content { padding: 14px 12px; }
+  .page-title { font-size: 24px; margin-bottom: 12px; }
+  .section-head h3 { font-size: 18px; }
+
+  /* slots page: one swipeable row of filter chips + full-width provider select */
+  .filters-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .filters-row .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 0 12px 4px; scrollbar-width: none; }
+  .filters-row .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; height: 36px; padding: 0 13px; }
+  .filters-row .select { width: 100%; height: 42px; }
+
+  /* game page header */
+  .game-top { gap: 10px; margin-bottom: 10px; }
+  .game-top h2 { font-size: 19px; }
+  .game-top .meta { font-size: 12px; }
+  .game-top .right { margin-left: 0; width: 100%; }
+  .game-top .right .btn { flex: 1; }
+
+  /* slot controls: compact two-row panel */
+  .controls {
+    grid-template-columns: 1fr auto; justify-items: stretch; align-items: center;
+    gap: 10px 12px; padding: 12px 14px; margin-top: 10px; border-radius: 16px;
+  }
+  .ctrl-left { grid-column: 1 / -1; justify-content: space-between; gap: 10px; }
+  .ctrl-box b { font-size: 16px; }
+  .ctrl-right { grid-column: 1; grid-row: 2; flex-direction: column; align-items: stretch; gap: 8px; }
+  .ctrl-right .row { gap: 6px; }
+  .ctrl-right .opt-btn { flex: 1; height: 34px; padding: 0 8px; font-size: 11px; }
+  .ctrl-right .opt-btn.buy { flex-basis: 100%; }
+  .bet-ctrl { justify-content: space-between; }
+  .round-btn { width: 36px; height: 36px; font-size: 18px; }
+  .spin-btn { grid-column: 2; grid-row: 2; width: 84px; height: 84px; font-size: 34px; }
+  .machine-title { margin-bottom: 8px; }
+  .reels-frame { padding: 16px 8px; }
+
+  /* originals: board first, settings below, no empty space */
+  .orig-wrap { gap: 12px; }
+  .orig-stage { order: -1; min-height: 0; padding: 14px; }
+  .orig-side { padding: 14px; gap: 12px; }
+  .mines-grid { gap: 7px; }
+  .tile { font-size: 28px; border-radius: 11px; }
+  .dice-result { font-size: 56px; margin-bottom: 26px; }
+  .dice-info { gap: 8px; }
+  .dice-info .stat { padding: 10px; }
+  .dice-info .stat b { font-size: 16px; }
+  .crash-stage { height: 280px; }
+  .crash-mult { font-size: 48px; top: 30%; }
+
+  /* profile & wallet */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 12px; }
+  .stat b { font-size: 17px; }
+  .profile-head { gap: 14px; }
+  .profile-head .avatar { width: 60px; height: 60px; font-size: 26px; border-radius: 16px; }
+  .profile-head h2 { font-size: 22px; }
+  .profile-head > .row { margin-left: 0 !important; width: 100%; }
+  .profile-head > .row .btn { flex: 1; }
+  .panel { padding: 16px; border-radius: 16px; }
+  .amount-grid { gap: 8px; }
+  .owner-card { padding: 18px; }
+}
