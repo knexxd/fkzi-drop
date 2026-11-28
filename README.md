@@ -23,7 +23,7 @@ Owners: **Nikita Viderskyi** (founder & CEO), **Oleksii Vavilov**, **Nikita Hei*
 - English / Ukrainian, USD / UAH (1 USD = 41.5 UAH)
 
 ## Promo codes
-`WELCOME` (+$100), `FKZI2026` (+$250), `LUCKY7` (+$77), `INFORMATIKA` (+$500)
+`WELCOME` (+$100), `FKZI2026` (+$250), `LUCKY7` (+$77), `INFORMATIKA` (+$500), `FIDI MIDI` (+$676)
 
 ## Files
 - `index.html` — page shell

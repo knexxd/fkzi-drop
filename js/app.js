@@ -686,7 +686,10 @@
     };
     $('#bPromo').onclick = () => {
       if (!need()) return;
-      const code = $('#promoIn').value.trim().toUpperCase();
+      // case and spaces don't matter: "fidi midi", "FidiMidi" and "FIDI MIDI" are the same code
+      const norm = (s) => s.toUpperCase().replace(/\s+/g, '');
+      const typed = norm($('#promoIn').value);
+      const code = Object.keys(SITE.promoCodes).find(k => norm(k) === typed) || typed;
       const amt = SITE.promoCodes[code];
       if (!amt) { toast(t('promo_bad'), 'err'); return; }
       if (App.user().promos.includes(code)) { toast(t('promo_used'), 'err'); return; }

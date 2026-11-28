@@ -41,6 +41,7 @@ window.SITE = {
     FKZI2026: 250,
     LUCKY7: 77,
     INFORMATIKA: 500,
+    'FIDI MIDI': 676,
 	NIKITOS: 777
   }
 };
