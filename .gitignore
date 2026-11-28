@@ -1,0 +1,5 @@
+# local dev tools and submission copies (not part of the website)
+.claude/
+presentation/
+FKZI DROP/
+*.zip
