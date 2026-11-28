@@ -56,6 +56,11 @@
     const num = v.toLocaleString(App.lang === 'uk' ? 'uk-UA' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     return App.cur === 'UAH' ? num + ' ₴' : '$' + num;
   };
+  App.fmtShort = function (usd) {
+    const v = App.fromUSD(usd);
+    const num = v.toLocaleString(App.lang === 'uk' ? 'uk-UA' : 'en-US', { notation: 'compact', maximumFractionDigits: 2 });
+    return App.cur === 'UAH' ? num + ' ₴' : '$' + num;
+  };
   App.fmtCur = (v) => App.fmt(App.toUSD(v), { dec: v % 1 ? 2 : 0 });
   App.curSymbol = () => (App.cur === 'UAH' ? '₴' : '$');
   App.betLevels = () => (App.cur === 'UAH'
@@ -208,7 +213,11 @@
   function updateBalanceUI(dir) {
     const el = $('#balAmt');
     if (!el) return;
-    el.innerHTML = `<small>${t('balance')} · ${t('demo_badge')}</small>${App.fmt(App.balance())}`;
+    const bal = App.balance();
+    // phones: big numbers are shortened in the header so it always fits (e.g. $1.01M)
+    const short = window.innerWidth <= 560 && App.fromUSD(bal) >= 100000;
+    const txt = short ? App.fmtShort(bal) : App.fmt(bal);
+    el.innerHTML = `<small>${t('balance')} · ${t('demo_badge')}</small><span class="amt-val" title="${App.fmt(bal)}">${txt}</span>`;
     el.classList.remove('flash-up', 'flash-down');
     void el.offsetWidth;
     if (dir) el.classList.add(dir === 'up' ? 'flash-up' : 'flash-down');
