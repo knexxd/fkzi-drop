@@ -631,7 +631,6 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
    Never let anything widen the page (some mobile browsers zoom
    the whole page out when one element overflows)
    ========================================================= */
-html { overflow-x: hidden; }
 .main { min-width: 0; overflow-x: clip; }
 .content, .section, .filters-row, .game-page, .orig-wrap, .grid-2, .grid-3 { min-width: 0; max-width: 100%; }
 .filters-row .chips { min-width: 0; max-width: 100%; }

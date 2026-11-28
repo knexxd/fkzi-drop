@@ -62,6 +62,10 @@ window.PROVIDERS = [
 */
 window.GAMES = [
   // ---------- 5x3 video slots ----------
+  // cover shows 💉 (left) 🌿 (center) 💊 (right): symbols[5], [7], [6]
+  { id: 'og-strong', name: 'OG STRONG', provider: 'redcastle', model: 'lines',
+    symbols: ['🚬', '💨', '🍄', '💵', '🧪', '💉', '💊', '🌿', '🔥', '💰'],
+    colors: ['#04210f', '#2fcf5b'], tags: ['popular', 'new', 'bonusbuy'], vol: 'high' },
   { id: 'pharaoh-fortune', name: "Pharaoh's Fortune", provider: 'pharaoh', model: 'lines',
     symbols: ['🦗', '🐍', '🦂', '🐫', '🏺', '👁️', '🔺', '👑', '🧿', '🌞'],
     colors: ['#3a2306', '#c98a1a'], tags: ['popular', 'bonusbuy'], vol: 'high' },

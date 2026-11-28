@@ -10,8 +10,8 @@ Owners: **Nikita Viderskyi** (founder & CEO), **Oleksii Vavilov**, **Nikita Hei*
 - **Offline:** just open `index.html` in a browser (Chrome / Edge / Firefox). Nothing to install.
 
 ## Features
-- 23 games from 7 (fictional) providers:
-  - 12 video slots 5x3 (10 lines, WILD, SCATTER, free spins x3 with extra wilds, bonus buy)
+- 24 games from 7 (fictional) providers:
+  - 13 video slots 5x3 (10 lines, WILD, SCATTER, free spins x3 with extra wilds, bonus buy)
   - 5 tumble slots 6x5 (pay anywhere 8+, cascades, free spins with multipliers up to x100)
   - 3 classic slots 3x3
   - Originals: Mines, Dice, Crash
