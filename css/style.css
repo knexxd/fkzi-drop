@@ -551,3 +551,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .side-prefs .toggle-group { display: flex; flex: 1; }
 .side-prefs .toggle-group button { flex: 1; }
 @media (max-width: 560px) { .side-prefs { display: flex; } }
+
+/* phones: category icons must not cover the titles */
+@media (max-width: 560px) {
+  .cat-tile { font-size: 16px; padding: 14px; height: 96px; }
+  .cat-tile .ci { font-size: 40px; right: 8px; top: 8px; opacity: .55; }
+}
