@@ -648,3 +648,9 @@ html { overflow-x: hidden; }
   .provider-card:hover, .cat-tile:hover { transform: none; }
   .game-card:active { transform: scale(.97); }
 }
+
+/* header is pinned with position:fixed (sticky breaks on iPhone browsers
+   when an ancestor clips overflow) */
+.header { position: fixed; top: 0; left: var(--sidebar); right: 0; }
+.main { padding-top: var(--header); }
+@media (max-width: 900px) { .header { left: 0; } }
