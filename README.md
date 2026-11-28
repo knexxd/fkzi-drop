@@ -6,7 +6,8 @@ No real money is used anywhere.
 Owners: **Nikita Viderskyi** (founder & CEO), **Oleksii Vavilov**, **Nikita Hei**.
 
 ## How to run
-Just open `index.html` in a browser (Chrome / Edge / Firefox). Nothing to install.
+- **Online (also on a phone):** https://knexxd.github.io/fkzi-drop/
+- **Offline:** just open `index.html` in a browser (Chrome / Edge / Firefox). Nothing to install.
 
 ## Features
 - 23 games from 7 (fictional) providers:
