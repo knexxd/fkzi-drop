@@ -64,8 +64,9 @@
   App.fmtCur = (v) => App.fmt(App.toUSD(v), { dec: v % 1 ? 2 : 0 });
   App.curSymbol = () => (App.cur === 'UAH' ? '₴' : '$');
   App.betLevels = () => (App.cur === 'UAH'
-    ? [2, 4, 5, 10, 20, 40, 50, 100, 200, 400, 1000, 2000]
-    : [0.1, 0.2, 0.3, 0.5, 1, 2, 3, 5, 10, 20, 50, 100]);
+    ? [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]
+    : [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 250]);
+  App.maxBet = () => (App.cur === 'UAH' ? 1000000 : 25000); // limit for a custom bet
 
   /* ---------------- accounts ---------------- */
   App.users = () => JSON.parse(localStorage.getItem(LS_USERS) || '{}');

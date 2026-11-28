@@ -679,3 +679,12 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   .method { padding: 10px 4px; font-size: 11px; }
   .amount-btn { font-size: 14px; }
 }
+
+/* tap the bet amount to type your own bet */
+.bet-val {
+  min-width: 86px; text-align: center; font-size: 19px; font-weight: 900; color: var(--text);
+  padding: 4px 8px; border-radius: 8px; border: 1px dashed rgba(245, 197, 66, .45); transition: .15s;
+}
+.bet-val:hover:not(:disabled) { color: var(--gold); border-color: var(--gold); background: rgba(245, 197, 66, .06); }
+.bet-val:disabled { cursor: not-allowed; opacity: .7; }
+@media (max-width: 560px) { .bet-val { font-size: 16px; min-width: 78px; } }

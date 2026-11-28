@@ -70,7 +70,7 @@ window.I18N = {
     footer_rg: 'Gambling can be addictive. Play responsibly. 18+',
     rights: 'All rights reserved.', players_online: 'players online',
     insufficient: 'Not enough balance — top up your demo wallet', top_up: 'Top up',
-    level: 'Level', copy: 'Copied', guest: 'Guest', sound: 'Sound', logout_confirm: 'Log out of your account?'
+    level: 'Level', copy: 'Copied', guest: 'Guest', sound: 'Sound', logout_confirm: 'Log out of your account?', your_bet: 'Your bet', bet_range: 'From {min} to {max}'
   },
   uk: {
     nav_home: 'Лобі', nav_slots: 'Слоти', nav_originals: 'Оригінальні', nav_bonuses: 'Бонуси',
@@ -140,6 +140,6 @@ window.I18N = {
     footer_rg: 'Азартні ігри можуть викликати залежність. Грайте відповідально. 18+',
     rights: 'Усі права захищено.', players_online: 'гравців онлайн',
     insufficient: 'Недостатньо коштів — поповніть демо-гаманець', top_up: 'Поповнити',
-    level: 'Рівень', copy: 'Скопійовано', guest: 'Гість', sound: 'Звук', logout_confirm: 'Вийти з акаунта?'
+    level: 'Рівень', copy: 'Скопійовано', guest: 'Гість', sound: 'Звук', logout_confirm: 'Вийти з акаунта?', your_bet: 'Ваша ставка', bet_range: 'Від {min} до {max}'
   }
 };

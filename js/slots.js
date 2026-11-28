@@ -50,15 +50,15 @@
   let st = null; // current machine state
   const gone = (me) => st !== me || !me.alive; // machine was closed or replaced
 
-  function betUSD() { return App.toUSD(App.betLevels()[st.betIdx]); }
+  function betUSD() { return App.toUSD(st.bet); }
 
   function mount(root, g) {
     const d = DIM[g.model];
     const levels = App.betLevels();
-    const savedIdx = +localStorage.getItem('fkzi_bet_' + App.cur);
+    const savedBet = parseFloat(localStorage.getItem('fkzi_betv_' + App.cur));
     st = {
       g, alive: true, busy: false, auto: 0, turbo: localStorage.getItem('fkzi_turbo') === '1',
-      fs: 0, fsTotal: 0, fsBet: 0, betIdx: savedIdx >= 0 && savedIdx < levels.length ? savedIdx : 4,
+      fs: 0, fsTotal: 0, fsBet: 0, bet: savedBet >= levels[0] && savedBet <= App.maxBet() ? savedBet : levels[3],
       grid: randGrid(g), skip: null, cycle: null, shownWin: 0
     };
     const canBuy = (g.tags || []).includes('bonusbuy') && BONUS_BUY_PRICE[g.model];
@@ -88,7 +88,7 @@
         <button class="spin-btn idle" id="spinBtn" title="Space"><span>⟳</span></button>
         <div class="ctrl-right">
           <div class="ctrl-box"><span>${t('bet')}</span>
-            <div class="bet-ctrl"><button class="round-btn" id="betDn">−</button><b id="cBet" style="min-width:86px;text-align:center"></b><button class="round-btn" id="betUp">+</button></div></div>
+            <div class="bet-ctrl"><button class="round-btn" id="betDn">−</button><button class="bet-val" id="cBet" title="${t('your_bet')}"></button><button class="round-btn" id="betUp">+</button></div></div>
           <div class="row" style="gap:6px;flex-wrap:wrap">
             <button class="opt-btn" id="autoBtn">${t('auto')}</button>
             <button class="opt-btn ${st.turbo ? 'on' : ''}" id="turboBtn">⚡ ${t('turbo')}</button>
@@ -111,6 +111,7 @@
     };
     $('#betDn').onclick = () => changeBet(-1);
     $('#betUp').onclick = () => changeBet(1);
+    $('#cBet').onclick = openBetInput;
     $('#turboBtn').onclick = (e) => {
       st.turbo = !st.turbo;
       localStorage.setItem('fkzi_turbo', st.turbo ? '1' : '0');
@@ -178,19 +179,56 @@
 
   function updateBal() { const b = $('#cBal'); if (b) b.textContent = App.fmt(App.balance()); }
   function updateBet() {
-    $('#cBet').textContent = App.fmtCur(App.betLevels()[st.betIdx]);
+    const levels = App.betLevels();
+    $('#cBet').textContent = App.fmtCur(st.bet);
     const lock = st.busy || st.fs > 0 || st.auto > 0;
-    $('#betDn').disabled = lock || st.betIdx === 0;
-    $('#betUp').disabled = lock || st.betIdx === App.betLevels().length - 1;
+    $('#cBet').disabled = lock;
+    $('#betDn').disabled = lock || st.bet <= levels[0];
+    $('#betUp').disabled = lock || st.bet >= levels[levels.length - 1];
     const buy = $('#buyBtn');
     if (buy) buy.disabled = lock;
     $('#autoBtn').disabled = st.busy || st.fs > 0;
   }
+  // −/+ jump to the nearest preset level (also works after a custom bet)
   function changeBet(d) {
-    st.betIdx = Math.max(0, Math.min(App.betLevels().length - 1, st.betIdx + d));
-    localStorage.setItem('fkzi_bet_' + App.cur, st.betIdx);
-    App.beep(500 + st.betIdx * 40, 0.05, 'triangle', 0.04);
+    const levels = App.betLevels();
+    const next = d > 0 ? levels.find(v => v > st.bet + 1e-9) : levels.slice().reverse().find(v => v < st.bet - 1e-9);
+    if (next !== undefined) setBet(next);
+  }
+  function setBet(v) {
+    st.bet = Math.round(v * 100) / 100;
+    localStorage.setItem('fkzi_betv_' + App.cur, st.bet);
+    const levels = App.betLevels();
+    App.beep(500 + levels.filter(x => x <= st.bet).length * 40, 0.05, 'triangle', 0.04);
     updateBet();
+  }
+  // tap on the bet amount -> type any bet
+  function openBetInput() {
+    if (st.busy || st.fs > 0 || st.auto > 0) return;
+    const levels = App.betLevels(), min = levels[0], max = App.maxBet();
+    const m = App.modal(`<div class="modal-head"><h3>${t('your_bet')}</h3><button class="modal-x" data-close>✕</button></div>
+      <form class="modal-body" id="betForm">
+        <div class="field"><label>${t('bet')} (${App.cur})</label>
+          <input class="input" id="betIn" type="number" inputmode="decimal" min="${min}" max="${max}" step="any" value="${st.bet}"></div>
+        <p class="muted" style="font-size:13px;margin:-6px 0 12px">${t('bet_range', { min: App.fmtCur(min), max: App.fmtCur(max) })}</p>
+        <div class="amount-grid">${levels.map(v => `<button type="button" class="amount-btn ${v === st.bet ? 'on' : ''}" data-v="${v}">${App.fmtCur(v)}</button>`).join('')}</div>
+        <div class="form-error" id="betErr"></div>
+        <div class="row"><button type="button" class="btn btn-ghost" data-close style="flex:1">${t('cancel')}</button>
+          <button class="btn btn-gold" type="submit" style="flex:1">${t('confirm')}</button></div>
+      </form>`);
+    const inp = $('#betIn', m);
+    inp.focus(); inp.select();
+    $$('[data-v]', m).forEach(b => b.onclick = () => {
+      inp.value = b.dataset.v;
+      $$('[data-v]', m).forEach(x => x.classList.toggle('on', x === b));
+    });
+    $('#betForm', m).onsubmit = (e) => {
+      e.preventDefault();
+      const v = parseFloat(String(inp.value).replace(',', '.'));
+      if (!(v >= min && v <= max)) { $('#betErr', m).textContent = t('bet_range', { min: App.fmtCur(min), max: App.fmtCur(max) }); return; }
+      App.closeModal();
+      setBet(v);
+    };
   }
   function setBusy(b) {
     st.busy = b;
